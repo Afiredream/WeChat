@@ -25,5 +25,7 @@ for (( 索引=0; 索引<软件数量; 索引++ )); do
     fi
 done
 node "$CLI" upload --parent-fid 0 --file-path 资源/WeChatLinux.7z
-node "$CLI" share "${文件标识}" --title 微信 --url-type 1 --expired-type 1
+分享信息="$(node "$CLI" share "${软件标识}" --title 微信 --url-type 1 --expired-type 1)"
+分享链接="$(jq --raw-output ".data.share_url" <<< "${分享信息}")"
+sed --in-place --expression "s|^夸克网盘：.*$|夸克网盘：${分享链接}|" README.md
 
