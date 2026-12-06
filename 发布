@@ -20,7 +20,7 @@ for (( 索引=0; 索引<软件数量; 索引++ )); do
         sed --in-place --expression "s|^夸克网盘：.*$|夸克网盘：${分享链接}|" README.md
         rm --recursive --force browse
         git add .
-        git commit --message "更新网盘链接"
+        git commit --message "更新：网盘链接"
         git push git@gitee.com:Afiredream/WeChat.git
         exit
     fi
