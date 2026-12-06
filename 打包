@@ -1,0 +1,20 @@
+#!/bin/env ksh
+
+目录="$(dirname "$0")"
+
+cd "${目录}"
+rm --recursive --force 软件 数据
+mkdir --parents 资源 临时 数据
+
+cd "${目录}/资源"
+链接=https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb
+[ -f WeChatLinux.deb ] || wget "${链接}" --output-document WeChatLinux.deb --continue
+
+cd "${目录}/临时"
+ar x "${目录}/资源/WeChatLinux.deb"
+tar --extract --verbose --file=data.tar.xz
+
+cd "${目录}"
+mv 临时/opt/wechat 软件
+tar --create --file=资源/WeChatLinux.tar 运行 软件 数据
+rm --recursive --force 临时
