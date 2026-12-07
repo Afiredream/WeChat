@@ -12,4 +12,4 @@
 
 所以软件包请通过网盘进行下载
 
-夸克网盘：https://pan.quark.cn/s/0575e1ec1680
+夸克网盘：https://pan.quark.cn/s/90bb77514141

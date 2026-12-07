@@ -2,31 +2,16 @@
 
 cd "$(dirname "$0")"
 
-mkdir --parents 临时
-export DSH_HOME="$HOME/.dsh"
-CLI=$DSH_HOME/skills/quarkclouddrive/scripts/quark-drive.cjs
+# 创建本地仓库
+# 创建远程仓库 WeChat --Gitee --Github
+# 文件标识="$(推送网盘文件 资源/WeChatLinux.7z --夸克网盘)"
+# 分享链接="$(分享网盘文件 "${文件标识}" --夸克网盘)"
+# mkdir --parents 临时
+# sed --in-place --expression "s|^夸克网盘：.*$|夸克网盘：${分享链接}|" README.md
+提交本地仓库 "更新：更新网盘文件"
+# 推送远程仓库 WeChat --Gitee --Github
+# 发布软件版本 WeChat --Github --文件列表 资源/WeChatLinux.7z
 
-软件数据="$(node $CLI browse --parent-fid 0 --all)"
-软件信息="$( jq 'select(.type=="result")' <<< "${软件数据}")"
-软件列表="$(jq '.data.file_list' <<< "${软件信息}")"
-软件数量="$(jq 'length' <<< "${软件列表}")"
-for (( 索引=0; 索引<软件数量; 索引++ )); do
-    软件对象="$(jq ".[$索引]" <<< "${软件列表}")"
-    软件名称="$(jq --raw-output ".filename" <<< "${软件对象}")"
-    软件标识="$(jq --raw-output ".fid" <<< "${软件对象}")"
-    if [[ "${软件名称}" == "WeChatLinux.7z" ]]; then
-        分享信息="$(node "$CLI" share "${软件标识}" --title 微信 --url-type 1 --expired-type 1)"
-        分享链接="$(jq --raw-output ".data.share_url" <<< "${分享信息}")"
-        sed --in-place --expression "s|^夸克网盘：.*$|夸克网盘：${分享链接}|" README.md
-        rm --recursive --force browse
-        git add .
-        git commit --message "更新：网盘链接"
-        git push git@gitee.com:Afiredream/WeChat.git
-        exit
-    fi
-done
-node "$CLI" upload --parent-fid 0 --file-path 资源/WeChatLinux.7z
-分享信息="$(node "$CLI" share "${软件标识}" --title 微信 --url-type 1 --expired-type 1)"
-分享链接="$(jq --raw-output ".data.share_url" <<< "${分享信息}")"
-sed --in-place --expression "s|^夸克网盘：.*$|夸克网盘：${分享链接}|" README.md
+
+
 
