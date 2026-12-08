@@ -8,4 +8,4 @@ cd "$(dirname "$0")"
 创建远程仓库 WeChat
 推送远程仓库 WeChat
 配置仓库链接 WeChat
-发布软件版本 WeChat  资源/WeChatLinux.7z
+发布软件版本 WeChat  资源/WeChat.Linux.7z
